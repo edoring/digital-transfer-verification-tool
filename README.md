@@ -1,12 +1,8 @@
 # 📁 Folder Copy + SHA1 Verification Tool
 
-A PowerShell tool for copying folders and verifying that the copied files match the originals using SHA1 checksums.
+A PowerShell script for copying folders and verifying that the copied files match the originals using SHA1 checksums.
 
 This tool is designed for archival, digitization, vendor scan, SharePoint/OneDrive, physical media, and network drive transfer workflows.
-
-The tool includes a PowerShell script and a Windows batch launcher, allowing users to start the process without manually opening PowerShell.
-
----
 
 ## ✨ Features
 
@@ -27,8 +23,6 @@ The tool includes a PowerShell script and a Windows batch launcher, allowing use
 - Creates timestamped report files so older reports are not overwritten
 - Displays a clear final result: `TRANSFER PASSED` or `REVIEW NEEDED`
 
----
-
 ## 🧰 Requirements
 
 - Windows computer
@@ -39,67 +33,84 @@ The tool includes a PowerShell script and a Windows batch launcher, allowing use
 
 PowerShell and Robocopy are included with Windows, so no additional software is required.
 
----
+## 📦 Common Uses
 
-## 📦 Downloading the Tool
+This script can be used to copy and verify files from:
+
+- External hard drives
+- Flash drives
+- Local computer folders
+- Network drives
+- Synced SharePoint or OneDrive folders
+- Vendor scan deliveries
+- Digitization project folders
+- Physical media, if readable by the computer
+
+## 🚫 What This Script Does Not Do
+
+This script does **not**:
+
+- Delete files
+- Move files
+- Rename files
+- Change file contents
+- Upload files to the cloud
+- Replace a digital preservation system
+- Create descriptive metadata
+- Replace accessioning, processing, or long-term preservation documentation
+
+It is a copy and verification tool.
+
+## 📥 Downloading the Files
 
 The repository includes two files:
 
-| File | Purpose |
-|---|---|
-| `Copy-With-SHA1-Verification.ps1` | Main PowerShell script that performs the copy and checksum verification |
-| `Run-Copy-With-SHA1-Verification.bat` | Launcher that opens and runs the PowerShell script |
+1. `Copy-With-SHA1-Verification.ps1` – The PowerShell script that performs the copy and checksum verification.
+2. `Run-Copy-With-SHA1-Verification.bat` – A launcher that opens the PowerShell script for you.
 
-### Option 1: Download the Entire Tool (Recommended)
+**Both files need to be saved in the same location.** The easiest option is to save them directly to your Desktop.
+
+### Option 1: Download the ZIP
 
 1. Open the GitHub repository.
-2. Select the green **Code** button.
+2. Click the green **Code** button.
 3. Select **Download ZIP**.
-4. Extract the downloaded ZIP file.
-5. Keep both files together in the same folder.
+4. Open the downloaded ZIP file.
+5. Extract the two tool files directly to your Desktop.
+
+You do not need to create a separate folder for the files. Just make sure both files are saved together on your Desktop.
 
 ### Option 2: Download the Files Individually
 
-Download both files from the repository:
+You can also download each file separately:
 
-- `Copy-With-SHA1-Verification.ps1`
-- `Run-Copy-With-SHA1-Verification.bat`
+1. Open `Copy-With-SHA1-Verification.ps1` in the repository.
+2. Click **Raw**.
+3. Right-click the page and select **Save as**.
+4. Save the file to your Desktop.
+5. Repeat these steps for `Run-Copy-With-SHA1-Verification.bat`.
 
-Save both files in the same folder on your computer.
-
-**Important:** Both files must remain together for the BAT launcher to work correctly.
-
----
+Make sure both files are saved directly to the Desktop and are in the same location.
 
 ## ▶️ Running the Tool
 
-Once both files have been downloaded:
+Once both files are on your Desktop:
 
-1. Locate `Run-Copy-With-SHA1-Verification.bat`.
-2. Double-click the BAT file.
-3. A PowerShell window will open.
-4. Paste the source folder path when prompted.
-5. Paste the destination folder path when prompted.
-6. Review the paths and type `COPY` in all capital letters to begin.
-7. Press Enter.
+1. Double-click `Run-Copy-With-SHA1-Verification.bat`.
+2. A PowerShell window will open.
+3. Paste the source folder path when prompted.
+4. Paste the destination folder path when prompted.
+5. Review the paths displayed in the window.
+6. Type `COPY` in all capital letters to begin.
+7. Press **Enter**.
 
-The script will begin copying files and creating verification reports.
+The launcher automatically finds and opens the PowerShell script as long as both files remain in the same location. You do not need to edit any paths or open PowerShell manually.
 
-The BAT launcher automatically locates the PowerShell script in the same folder, so users do not need to edit any file paths or manually run PowerShell commands.
+**Important:** Do not move either file while the tool is running. Keep the PowerShell window open until the process finishes.
 
-**Do not move either file while the process is running.**
+If you prefer, you can also right-click the `.ps1` file and select **Run with PowerShell** to launch the script without the BAT file.
 
-### Running the PowerShell Script Manually
-
-Users can also run the PowerShell script without the BAT launcher:
-
-1. Right-click `Copy-With-SHA1-Verification.ps1`.
-2. Select **Run with PowerShell**.
-3. Follow the prompts.
-
-The BAT launcher is simply a convenient way to start the script.
-
----
+If anything other than `COPY` is entered at the confirmation prompt, the script will cancel and no files will be copied.
 
 ## 📍 Source and Destination Paths
 
@@ -131,24 +142,6 @@ The script also cleans up pasted paths by removing quotation marks and ending ba
 J:\Digital_Projects\Vendor_Scans\Box001\
 ```
 
----
-
-## ⚠️ Important Notes
-
-- The source folder must already exist. If the source path is incorrect, the script will stop before copying anything.
-- The destination folder will be created if it does not already exist.
-- When prompted, type `COPY` in all capital letters to begin.
-- If anything other than `COPY` is entered, the script will cancel.
-- Each report includes a date and time in the file name so older reports are not overwritten.
-- The script copies file data, attributes, and timestamps.
-- The script does not copy advanced security permissions, ownership metadata, or auditing information.
-- For the cleanest verification report, use an empty destination folder when possible.
-- The script creates a `_transfer_documentation` folder inside the destination folder.
-- The `_transfer_documentation` folder is excluded from destination checksum comparison so the report files do not appear as extra destination files.
-- The transfer documentation should stay with the transferred files as evidence of the copy and verification process.
-
----
-
 ## 🪜 Workflow
 
 The script runs in four main stages.
@@ -165,7 +158,7 @@ The Robocopy log is saved inside the `_transfer_documentation` folder in the des
 
 After the copy step, the script captures the Robocopy exit code.
 
-Robocopy exit codes below `8` are not treated as serious errors by this script. If Robocopy returns exit code `8` or higher, the script displays a warning and points to the Robocopy log.
+Robocopy exit codes below 8 are not treated as serious errors by this script. If Robocopy returns exit code 8 or higher, the script displays a warning and points to the Robocopy log.
 
 The script will still continue to the checksum steps so the final report can show what copied, what is missing, and what does not match.
 
@@ -193,17 +186,11 @@ It then creates a final CSV report showing the status of each file.
 
 At the end, the script displays a clear final result:
 
-```text
-TRANSFER PASSED
-```
+`TRANSFER PASSED`
 
 or:
 
-```text
-REVIEW NEEDED
-```
-
----
+`REVIEW NEEDED`
 
 ## 📊 Progress Bars
 
@@ -224,8 +211,6 @@ File 148 of 932 - image0148.tif
 ```
 
 This is especially helpful for large transfers or slow network drives.
-
----
 
 ## 📄 Reports Created
 
@@ -253,7 +238,7 @@ Each report includes a timestamp in the file name so that reports from previous 
 
 A text log showing what happened during the copy.
 
-Example:
+Example file name:
 
 ```text
 Robocopy_Log_2026-06-11_14-30-00.txt
@@ -265,7 +250,7 @@ Review this log if Robocopy reports a serious error.
 
 A CSV listing source files and their SHA1 checksums.
 
-Example:
+Example file name:
 
 ```text
 Source_SHA1_Manifest_2026-06-11_14-30-00.csv
@@ -275,7 +260,7 @@ Source_SHA1_Manifest_2026-06-11_14-30-00.csv
 
 A CSV listing destination files and their SHA1 checksums.
 
-Example:
+Example file name:
 
 ```text
 Destination_SHA1_Manifest_2026-06-11_14-30-00.csv
@@ -287,15 +272,13 @@ The `_transfer_documentation` folder is excluded from the destination manifest.
 
 A CSV comparing source and destination files.
 
-Example:
+Example file name:
 
 ```text
 Checksum_Compare_Report_SHA1_2026-06-11_14-30-00.csv
 ```
 
 This is the main report to review.
-
----
 
 ## ✅ Reading the Comparison Report
 
@@ -312,11 +295,7 @@ Open the checksum comparison report in Excel and review the `Status` column.
 
 For a successful transfer, every source file should show:
 
-```text
-MATCH
-```
-
----
+`MATCH`
 
 ## 🟢 Final Transfer Result
 
@@ -324,45 +303,37 @@ At the end of the script, PowerShell will display one of two final results.
 
 ### Transfer Passed
 
-```text
-TRANSFER PASSED: All source files matched destination files.
-```
+`TRANSFER PASSED: All source files matched destination files.`
 
 This means:
 
-- Robocopy did not report a serious error.
-- Every source file was found in the destination.
-- Every source file matched the destination file by SHA1 checksum.
-- No files were unreadable.
-- No extra files were found in the destination.
+- Robocopy did not report a serious error
+- Every source file was found in the destination
+- Every source file matched the destination file by SHA1 checksum
+- No files were unreadable
+- No extra files were found in the destination
 
 This is the result you want to see.
 
 ### Review Needed
 
-```text
-REVIEW NEEDED: Some files were missing, mismatched, unreadable, extra, or Robocopy reported a serious error.
-```
+`REVIEW NEEDED: Some files were missing, mismatched, unreadable, extra, or Robocopy reported a serious error.`
 
 This means the transfer needs review before it should be treated as successfully verified.
 
 Review the checksum comparison report and, if needed, the Robocopy log.
 
----
-
-## ➕ About `EXTRA_IN_DESTINATION`
+## ➕ About EXTRA_IN_DESTINATION
 
 `EXTRA_IN_DESTINATION` means the destination folder contains a file that was not found in the source folder.
 
-This does **not always mean the copy failed**.
+This does not always mean the copy failed.
 
 It usually means the destination folder already had files in it before the script was run.
 
 To avoid extra-file warnings, start with an empty destination folder when possible.
 
 The script does not count the `_transfer_documentation` folder as extra content because that folder is intentionally created to store the transfer reports.
-
----
 
 ## 🔁 If Something Fails
 
@@ -384,8 +355,6 @@ Recommended next steps:
 5. Review the new comparison report.
 
 Robocopy can skip files that already copied successfully and retry files that failed.
-
----
 
 ## 🗂️ Nested Folders
 
@@ -413,15 +382,11 @@ Box001
         document001.pdf
 ```
 
----
-
 ## 📭 Empty Folders
 
 The script copies empty folders.
 
 If the source folder contains empty folders but no files, the Robocopy log will still document the folder copy. However, the SHA1 manifests may not contain file rows because checksums are only created for files, not folders.
-
----
 
 ## 🧾 About SHA1
 
@@ -430,8 +395,6 @@ SHA1 is a checksum algorithm used to create a digital fingerprint for a file.
 If the source file and destination file have the same SHA1 checksum, the file contents match.
 
 This script uses SHA1 for transfer verification. Some preservation workflows may require SHA256 instead, depending on institutional policy.
-
----
 
 ## ☁️ SharePoint and OneDrive Notes
 
@@ -446,8 +409,6 @@ In File Explorer:
 
 After the transfer is complete and verified, you can right-click the folder and choose **Free up space** if needed.
 
----
-
 ## 💾 Physical Media Notes
 
 If copying from an external hard drive, flash drive, CD, DVD, or other physical media:
@@ -456,9 +417,8 @@ If copying from an external hard drive, flash drive, CD, DVD, or other physical 
 - Do not unplug the device during the transfer.
 - Save the reports with the transferred files.
 - If errors appear, check that the media is still connected and readable.
-- Some errors may indicate damaged or unreadable files.
 
----
+Some errors may indicate damaged or unreadable files.
 
 ## 🌙 Tips for Large Transfers
 
@@ -470,38 +430,26 @@ If copying from an external hard drive, flash drive, CD, DVD, or other physical 
 - Keep the `_transfer_documentation` folder with the transferred files.
 - Review the comparison report before deleting, moving, or changing anything.
 
----
-
 ## 🧡 Final Check
 
 A successful transfer should show:
 
-```text
-TRANSFER PASSED: All source files matched destination files.
-```
+`TRANSFER PASSED: All source files matched destination files.`
 
 The checksum comparison report should show:
 
-```text
-MATCH
-```
+`MATCH`
 
 for every source file.
 
 If the script shows:
 
-```text
-REVIEW NEEDED
-```
+`REVIEW NEEDED`
 
-review the checksum comparison report and the Robocopy log before treating the transfer as complete.
+Review the checksum comparison report and the Robocopy log before treating the transfer as complete.
 
-If the script reports a Robocopy exit code of `8` or higher, review the Robocopy log even if some files show `MATCH` in the checksum report.
-
----
+If the script reports a Robocopy exit code of 8 or higher, review the Robocopy log even if some files show `MATCH` in the checksum report.
 
 ## 🤖 AI Transparency
 
-This tool was developed with assistance from generative AI. The script was reviewed and tested to support its intended file-copying and checksum-verification workflow.
-
-Users should review the script and test it with sample files before using it in production or preservation workflows.
+AI tools were used to assist with portions of the script development, troubleshooting, and documentation. The script was reviewed and tested by the repository owner. Users should test the tool with non-critical files before using it in a production workflow.
